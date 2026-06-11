@@ -137,3 +137,15 @@ checkFeeds();
 // Then run every 15 minutes (900,000 milliseconds)
 const CHECK_INTERVAL_MS = 15 * 60 * 1000;
 setInterval(checkFeeds, CHECK_INTERVAL_MS);
+
+// Simple web server to keep Render happy
+import http from 'http';
+
+const PORT = process.env.PORT || 10000;
+const server = http.createServer((req, res) => {
+    res.writeHead(200, { 'Content-Type': 'text/plain' });
+    res.end('Job Watcher is running!');
+});
+server.listen(PORT, () => {
+    console.log(`Web server running on port ${PORT}`);
+});
